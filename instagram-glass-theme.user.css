@@ -1,0 +1,274 @@
+/* ==UserStyle==
+@name           Instagram Glass Theme (Concepto)
+@namespace      github.com/jules-styles
+@version        0.1.0
+@description    Un tema oscuro y moderno con efecto de vidrio (glassmorphism) para la web de Instagram.
+@author         Jules
+@advanced text hue "Tono de acento (0-360)" 260
+@advanced color accent_color "Color de acento" hsl(260, 90%, 65%)
+==/UserStyle== */
+
+@-moz-document domain("instagram.com") {
+
+    /* ==========================================================================
+       1. VARIABLES Y ESTILOS RAÍZ
+       ========================================================================== */
+    :root {
+        /* -- Paleta de Colores Personalizable -- */
+        --hue: /*[[hue]]*/;
+        --accent-1: /*[[accent_color]]*/;
+        --accent-2: hsl(var(--hue), 95%, 75%);
+        --accent-shadow: hsla(var(--hue), 90%, 65%, 0.35);
+        --accent-rgb: /*[[accent_color]]*/; /* Se reemplazará más tarde */
+
+        /* -- Colores Base -- */
+        --bg-color: hsl(var(--hue), 20%, 8%);
+        --glass-bg: hsla(var(--hue), 15%, 12%, 0.6);
+        --glass-border: hsla(var(--hue), 10%, 100%, 0.1);
+        --text-primary: hsl(var(--hue), 15%, 90%);
+        --text-secondary: hsl(var(--hue), 10%, 65%);
+
+        /* -- Sombras -- */
+        --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.3);
+        --shadow-strong: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+        /* -- Transiciones y Animaciones -- */
+        --transition-fast: all 0.2s ease-in-out;
+        --transition-medium: all 0.35s ease-in-out;
+    }
+
+    body {
+        /* -- Fondo Dinámico -- */
+        background: linear-gradient(-45deg,
+            hsl(var(--hue), 40%, 10%),
+            hsl(calc(var(--hue) + 20), 50%, 12%),
+            hsl(calc(var(--hue) + 45), 45%, 10%),
+            hsl(calc(var(--hue) + 60), 60%, 15%)) !important;
+        background-size: 400% 400% !important;
+        background-attachment: fixed !important;
+        animation: gradientFlow 25s ease-in-out infinite !important;
+    }
+
+    /* ==========================================================================
+       2. INTEGRACIÓN DE VARIABLES NATIVAS
+       ========================================================================== */
+    body, .__fb-dark-mode {
+        /* HACK: Convert HEX to RGB.
+           to_rgb(input) { unquote(slice(s('%s', rgba(input, 0)), 5, -3)) }
+        */
+
+        /* -- Text Colors -- */
+        --ig-primary-text: var(--text-primary) !important;
+        --ig-secondary-text: var(--text-secondary) !important;
+        --ig-tertiary-text: var(--text-secondary) !important;
+        --ig-text-on-color: var(--text-primary) !important;
+        --ig-text-on-media: var(--text-primary) !important;
+
+        /* -- Background Colors -- */
+        --ig-primary-background: var(--bg-color) !important;
+        --ig-secondary-background: var(--glass-bg) !important;
+        --ig-highlight-background: hsla(var(--hue), 15%, 15%, 0.7) !important;
+        --ig-elevated-background: var(--glass-bg) !important;
+        --ig-elevated-separator: var(--glass-border) !important;
+
+        /* -- Button & Link Colors -- */
+        --ig-link: var(--accent-1) !important;
+        --ig-primary-button: var(--accent-1) !important;
+        --ig-secondary-button-on-media-background: var(--glass-bg) !important;
+        --ig-secondary-button-on-media-text: var(--text-primary) !important;
+        --ig-secondary-button: var(--text-secondary) !important;
+
+        /* -- Border & Separator Colors -- */
+        --ig-separator: var(--glass-border) !important;
+        --post-separator: var(--glass-border) !important;
+        --ig-stroke: var(--glass-border) !important;
+        --nav-border-color: var(--glass-border) !important;
+
+        /* -- Other -- */
+        --ig-badge: var(--accent-1) !important;
+        --web-always-white: var(--text-primary) !important;
+        --web-always-black: var(--text-primary) !important;
+        --primary-text-color: var(--text-primary) !important;
+        --secondary-text-color: var(--text-secondary) !important;
+        --placeholder-color: var(--text-secondary) !important;
+    }
+
+    /* ==========================================================================
+       3. ESTILOS DE COMPONENTES PRINCIPALES
+       ========================================================================== */
+
+    /* -- Contenedor principal y Nav Izquierda -- */
+    div[role="main"],
+    div[role="navigation"] {
+        background-color: transparent !important;
+    }
+
+    /* -- Contenedor de Posts (article) y Modales -- */
+    article,
+    div[role="dialog"] > div > div {
+        background-color: var(--glass-bg) !important;
+        border: 1px solid var(--glass-border) !important;
+        border-radius: 16px !important;
+        box-shadow: var(--shadow-soft) !important;
+        animation: fadeInUp 0.5s ease-out backwards;
+
+        /* -- El efecto de vidrio -- */
+        backdrop-filter: blur(24px) saturate(150%) !important;
+        -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
+    }
+
+    /* Leve retraso para los siguientes posts para un efecto escalonado */
+    article:nth-of-type(n+2) {
+        animation-delay: 0.1s;
+    }
+    article:nth-of-type(n+3) {
+        animation-delay: 0.2s;
+    }
+
+
+    /* -- Header de los Posts -- */
+    article > div > header {
+        border-bottom: 1px solid var(--glass-border) !important;
+    }
+
+    /* -- Eliminar fondos sólidos para que se vea el vidrio -- */
+    div[style="background-color: rgb(255, 255, 255);"],
+    div[style="background-color: rgb(0, 0, 0);"] {
+        background-color: transparent !important;
+    }
+
+    /* -- Header del Modal de Post -- */
+    div[role="dialog"] header {
+        background-color: hsla(var(--hue), 15%, 12%, 0.75) !important;
+        backdrop-filter: blur(24px) saturate(150%) !important;
+        -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
+        border-bottom: 1px solid var(--glass-border) !important;
+    }
+
+    /* -- Fondo del Modal -- */
+    div[role="presentation"] > div[style*="background-color"] {
+        background-color: rgba(0, 0, 0, 0.5) !important;
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
+    }
+
+
+    /* ==========================================================================
+       4. ELEMENTOS INTERACTIVOS
+       ========================================================================== */
+
+    /* -- Iconos (SVG) -- */
+    svg {
+        color: var(--text-primary) !important;
+    }
+    svg[aria-label="Me gusta"],
+    svg[aria-label="Comentar"],
+    svg[aria-label="Compartir publicación"],
+    svg[aria-label="Guardar"] {
+        transition: transform 0.1s ease-in-out;
+    }
+    svg[aria-label="Me gusta"]:hover,
+    svg[aria-label="Comentar"]:hover,
+    svg[aria-label="Compartir publicación"]:hover,
+    svg[aria-label="Guardar"]:hover {
+        transform: scale(1.1);
+    }
+    svg[aria-label="Me gusta"]:active,
+    svg[aria-label="Comentar"]:active,
+    svg[aria-label="Compartir publicación"]:active,
+    svg[aria-label="Guardar"]:active {
+        transform: scale(0.95);
+    }
+
+    /* Invertir logo principal y otros elementos difíciles */
+    .x1lliihq.x1n2onr6.x5n08af {
+        filter: invert(1) !important;
+    }
+
+    /* -- Botones -- */
+    div[role="button"],
+    button {
+        transition: var(--transition-fast) !important;
+    }
+    div[role="button"]:hover,
+    button:hover {
+        opacity: 0.8;
+        transform: scale(1.02);
+    }
+
+    /* -- Campo para Comentarios y Búsqueda -- */
+    textarea,
+    input[type="search"] {
+        background-color: var(--glass-bg) !important;
+        border: 1px solid var(--glass-border) !important;
+        border-radius: 12px !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+        transition: var(--transition-medium) !important;
+    }
+    textarea:focus,
+    input[type="search"]:focus {
+        border-color: var(--accent-1) !important;
+        box-shadow: 0 0 10px var(--accent-shadow) !important;
+    }
+
+
+    /* ==========================================================================
+       5. DETALLES FINALES Y SCROLLBAR
+       ========================================================================== */
+
+    /* -- Scrollbar -- */
+    ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, var(--accent-2), var(--accent-1));
+        border-radius: 10px;
+        border: 2px solid var(--bg-color);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(180deg, hsl(var(--hue), 95%, 80%), hsl(var(--hue), 90%, 70%));
+    }
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--accent-1) transparent;
+    }
+
+    /* -- Divisores -- */
+    hr {
+        height: 1px;
+        border: none;
+        background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+        margin: 8px 0 !important;
+    }
+
+
+    /* ==========================================================================
+       6. ANIMACIONES (KEYFRAMES)
+       ========================================================================== */
+    @keyframes gradientFlow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}

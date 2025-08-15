@@ -1,0 +1,320 @@
+/* ==UserStyle==
+@name Gemini Night Ultra Blur (Recreación Mejorada)
+@namespace github.com/santiagostyles/gemini-night-ultra
+@version 2.0.0
+@description Tema oscuro con efecto vidrio, blur visible, animaciones suaves, acento personalizable y fondo dinámico. ¡Corregido el desenfoque de la barra lateral y con mejoras visuales por Jules!
+@author Santiago & Jules
+@advanced text hue "Tono de acento (0-360)" 218
+@advanced color colorpick "Selector de color (elige tu tono de acento)" hsl(218, 90%, 60%)
+==/UserStyle== */
+
+@-moz-document domain("gemini.google.com") {
+
+    /* ==========================================================================
+       1. VARIABLES Y ESTILOS BASE
+       ========================================================================== */
+    :where(.theme-host):where(.dark-theme) {
+        /* -- Colores de Acento y Auxiliares -- */
+        --hue: /*[[hue]]*/;
+        --accent-1: /*[[colorpick]]*/;
+        --accent-2: hsl(var(--hue), 95%, 70%);
+        --accent-shadow: hsla(var(--hue), 90%, 65%, 0.35);
+        --shadow-strong: 0 20px 60px rgba(0, 0, 0, 0.5);
+        --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+        /* -- Fondo Dinámico y Capa de Ruido -- */
+        background:
+            linear-gradient(-45deg, hsl(var(--hue), 40%, 5%), hsl(var(--hue), 60%, 15%), #0d0d1a, hsl(calc(var(--hue) + 40), 50%, 10%)),
+            url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAAAUVBMVEWFhYWDg4N3d3dtbW17e3t1dXVpaWnDw8PS0tJwcHCbm5uVlZWTk5NKSooPEA4OEQ8QDxUPEQ4QEhcQEBEQExIPEBEQKBEQGRIQEh8QEBEQEx8QEQ+j425/AAAAVklEQVR42uzsSQrAIBDDsMGD4L3/o9MvIFmoqOEwG1/cU2A3gM93jAN7TzABSqwjW2B9p2a2gP10lJpB/FRqGgEw6AZgCBQO3f/1w/b/9gA+DgaAABMAATD/t/X/7wA8HBZAbwAAJgAAmAAAgwliKRwAATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx78AATAAATAAATgKkYx-gAAAACklEQVRIx+41oAEAANHkL/8lMv4/oZMQAAAAAElFTkSuQmCC);
+        background-size: 400% 400%, auto;
+        background-attachment: fixed;
+        animation: gradientFlow 20s ease-in-out infinite;
+
+        /* -- Colores Base del Sistema (Glassmorphism) -- */
+        --gem-sys-color--surface: rgba(10, 10, 15, 0.6);
+        --gem-sys-color--surface-container: rgba(18, 18, 24, 0.65);
+        --gem-sys-color--surface-container-low: rgba(15, 15, 20, 0.6);
+        --gem-sys-color--surface-container-high: rgba(25, 25, 32, 0.7);
+        --gem-sys-color--surface-container-high--rgb: 25, 25, 32;
+        --gem-sys-color--surface-container-highest: rgba(35, 35, 45, 0.75);
+        --gem-sys-color--surface-bright: rgba(30, 30, 40, 0.7);
+        --gem-sys-color--outline-variant: hsla(var(--hue), 20%, 85%, 0.15);
+        --gem-sys-color--surface-variant: hsla(var(--hue), 20%, 85%, 0.08);
+
+        /* -- Colores de Acento del Sistema -- */
+        --gem-sys-color--primary: var(--accent-1);
+        --gem-sys-color--primary-container: hsl(var(--hue), 72%, 15%);
+        --gem-sys-color--on-primary: hsl(var(--hue), 90%, 23%);
+        --gem-sys-color--on-primary-container: hsl(var(--hue), 91%, 91%);
+        --gem-sys-color--secondary-container: hsl(var(--hue), 72%, 15%);
+        --gem-sys-color--on-secondary-container: hsl(var(--hue), 100%, 88%);
+
+        transition: all 0.4s ease;
+        scroll-behavior: smooth;
+        --mouse-x: 50%;
+        --mouse-y: 50%;
+    }
+
+    /* -- Efecto Aurora/Spotlight en el fondo -- */
+    :where(.theme-host):where(.dark-theme)::before {
+        content: "";
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), hsla(var(--hue), 90%, 60%, 0.15), transparent 40%);
+        pointer-events: none;
+        z-index: -1;
+        transition: background 0.2s ease-out;
+    }
+
+    /* -- Scrollbar Estilizado -- */
+    :where(.theme-host):where(.dark-theme) {
+        scrollbar-width: thin;
+        scrollbar-color: var(--accent-2) transparent;
+    }
+    :where(.theme-host):where(.dark-theme)::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+    :where(.theme-host):where(.dark-theme)::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    :where(.theme-host):where(.dark-theme)::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, var(--accent-2), var(--accent-1));
+        border-radius: 10px;
+        border: 2px solid rgba(15, 15, 20, 0.6);
+    }
+    :where(.theme-host):where(.dark-theme)::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(180deg, hsl(var(--hue), 95%, 75%), hsl(var(--hue), 90%, 65%));
+    }
+
+    /* ==========================================================================
+       2. ESTILOS DE ELEMENTOS CENTRALES
+       ========================================================================== */
+
+    /* -- Botones -- */
+    button {
+        font-family: "Google Sans", sans-serif;
+        border-radius: 12px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        transition: all 0.3s ease;
+        animation: scaleIn 0.5s ease-out backwards;
+        position: relative;
+        overflow: hidden;
+    }
+
+    button::before { /* Efecto de destello en hover */
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 60px;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transform: translateX(-100px) skewX(-20deg);
+        transition: transform 0.4s ease;
+    }
+    button:hover::before {
+        transform: translateX(300px) skewX(-20deg);
+    }
+
+    button:hover {
+        background: hsla(var(--hue), 70%, 30%, 0.5);
+        box-shadow: 0 0 20px var(--accent-shadow), 0 0 35px hsla(var(--hue), 70%, 50%, 0.2);
+        transform: translateY(-2px) scale(1.02);
+        border-color: hsla(var(--hue), 80%, 70%, 0.5);
+    }
+    button:active {
+        transform: scale(0.97);
+    }
+
+    /* -- Enlaces -- */
+    a, .link {
+        color: var(--accent-2);
+        transition: color 0.3s ease, text-shadow 0.3s ease;
+        position: relative;
+        text-decoration: none;
+        background-image: linear-gradient(var(--accent-1), var(--accent-1));
+        background-size: 0% 2px;
+        background-repeat: no-repeat;
+        background-position: 0 100%;
+        transition: background-size .35s ease, color .3s ease, text-shadow .3s ease;
+    }
+    a:hover, .link:hover {
+        color: hsl(var(--hue), 100%, 85%);
+        text-shadow: 0 0 12px var(--accent-shadow);
+        background-size: 100% 2px;
+    }
+
+    /* -- Selección de Texto -- */
+    ::selection {
+        background: hsla(var(--hue), 90%, 60%, 0.4);
+        color: hsl(var(--hue), 100%, 95%);
+    }
+
+    /* ==========================================================================
+       3. COMPONENTES DE LA INTERFAZ (TARJETAS, SIDENAV, ETC.)
+       ========================================================================== */
+
+    .card, .gemini-card, mat-sidenav, side-navigation, .mat-drawer-container,
+    model-response, .prompt-container .prompt-background, .capabilities-disclaimer,
+    .chat-history, .new-chat-button, .history-section .history-focus-item,
+    .user-menu-button, .settings-menu, .update-feature-chip, .response-container-wrapper > .buttons-container,
+    .code-block, pre {
+        border-radius: 16px !important;
+        background: rgba(18, 18, 24, 0.45) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        backdrop-filter: blur(40px) saturate(160%) !important;
+        -webkit-backdrop-filter: blur(40px) saturate(160%) !important;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3) !important;
+        padding: 12px;
+        animation: fadeInUp 0.6s ease-out backwards;
+        transition: all 0.35s ease-in-out;
+        position: relative;
+    }
+
+    .card::after, .gemini-card::after, mat-sidenav::after, model-response::after {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        border: 2px solid transparent;
+        background: linear-gradient(120deg, var(--accent-1), var(--accent-2)) border-box;
+        -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+    }
+
+    .card:hover, .gemini-card:hover, mat-sidenav:hover, model-response:hover {
+        background: rgba(28, 28, 35, 0.55) !important;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 30px var(--accent-shadow) !important;
+        transform: translateY(-4px);
+        border-color: rgba(255, 255, 255, 0.2) !important;
+    }
+
+    .card:hover::after, .gemini-card:hover::after, mat-sidenav:hover::after, model-response:hover::after {
+        opacity: 0.6;
+    }
+
+    /* -- Bloques de código -- */
+    .code-block, pre {
+        background: rgba(10, 10, 15, 0.7) !important;
+        border: 1px solid hsla(var(--hue), 30%, 50%, 0.2) !important;
+    }
+
+    /* ==========================================================================
+       4. CLASES DE UTILIDAD Y COMPONENTES ADICIONALES
+       ========================================================================== */
+
+    /* -- Inputs y Textareas -- */
+    input, textarea, select {
+        background: rgba(255, 255, 255, 0.04) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 12px !important;
+        color: #eaeaea !important;
+        padding: 10px 12px;
+        transition: all .25s ease;
+        backdrop-filter: blur(24px) !important;
+        -webkit-backdrop-filter: blur(24px) !important;
+    }
+    input:focus, textarea:focus, select:focus {
+        border-color: var(--accent-1) !important;
+        box-shadow: 0 0 0 4px hsla(var(--hue), 80%, 60%, 0.25), var(--shadow-soft) !important;
+        outline: none;
+        background: rgba(255, 255, 255, 0.08) !important;
+    }
+
+    /* -- Títulos con gradiente -- */
+    .gradient-text {
+        background: linear-gradient(90deg, var(--accent-2), var(--accent-1));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-shadow: 0 2px 20px var(--accent-shadow);
+    }
+
+    /* -- Divisores con brillo -- */
+    .hr-glow, hr {
+        height: 1px;
+        border: none;
+        margin: 18px 0;
+        background: linear-gradient(90deg, transparent, hsla(var(--hue), 30%, 80%, 0.3), transparent);
+        box-shadow: 0 0 12px hsla(var(--hue), 30%, 50%, 0.1);
+    }
+
+    /* -- Ocultar elementos no deseados -- */
+    upsell-button, .location-icon, .location-footer-name, .location-footer-atl-text,
+    .update-location-text, .location-buttons-dot {
+        display: none !important;
+    }
+
+    /* ==========================================================================
+       5. ANIMACIONES (KEYFRAMES)
+       ========================================================================== */
+    @keyframes gradientFlow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    @keyframes scaleIn {
+        from {
+            transform: scale(0.95);
+            opacity: 0;
+        }
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    /* ==========================================================================
+       6. ACCESIBILIDAD
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+/* ==========================================================================
+   7. JAVASCRIPT PARA EFECTO AURORA (OPCIONAL)
+   (Este script debe ser añadido a través de la extensión Tampermonkey/Greasemonkey
+    para que el efecto de seguimiento del cursor funcione)
+   ========================================================================== */
+/*
+// ==UserScript==
+// @name        Gemini Aurora Mouse Effect
+// @namespace   Violentmonkey Scripts
+// @match       https://gemini.google.com/*
+// @grant       none
+// @version     1.0
+// @author      -
+// @description Adds a mouse-following aurora effect to the Gemini Night Ultra theme.
+// ==/UserScript==
+
+(function() {
+    'use strict';
+    const root = document.documentElement;
+    document.addEventListener('mousemove', e => {
+        root.style.setProperty('--mouse-x', e.clientX + "px");
+        root.style.setProperty('--mouse-y', e.clientY + "px");
+    });
+})();
+*/
